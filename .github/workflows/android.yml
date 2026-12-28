@@ -1,9 +1,10 @@
-name: Build MedStudy APK
+name: Build MedStudy V4 APK
 
 on:
   workflow_dispatch:
   push:
-    branches: [ "main" ]
+    branches:
+      - main
 
 jobs:
   build:
@@ -19,17 +20,17 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Extract project
-        run: unzip -q MedStudy-Android-V3.zip
+      - name: Extract V4 project
+        run: unzip -q MedStudy-Android-V4.zip
 
-      - name: Build APK
+      - name: Build V4 APK
         uses: gradle/gradle-build-action@v3
         with:
           gradle-version: '8.9'
-          arguments: -p MedStudy-Android-V3 assembleDebug
+          arguments: -p MedStudy-Android-V4 assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: MedStudy-debug-apk
-          path: MedStudy-Android-V3/app/build/outputs/apk/debug/app-debug.apk
+          name: MedStudy-V4-debug-apk
+          path: MedStudy-Android-V4/app/build/outputs/apk/debug/app-debug.apk
