@@ -21,14 +21,21 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Extract Android project
+        run: unzip -q MedStudy-Android-V4.zip -d extracted
+
+      - name: Find Android project
+        run: |
+          find extracted -name settings.gradle.kts -o -name settings.gradle
+
       - name: Build MedStudy V5
         uses: gradle/gradle-build-action@v3
         with:
           gradle-version: '8.9'
-          arguments: assembleDebug
+          arguments: -p extracted/MedStudy-Android-V4 assembleDebug
 
       - name: Upload V5 APK
         uses: actions/upload-artifact@v4
         with:
           name: MedStudy-V5-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: extracted/MedStudy-Android-V4/app/build/outputs/apk/debug/app-debug.apk
