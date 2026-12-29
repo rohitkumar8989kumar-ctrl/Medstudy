@@ -326,3 +326,123 @@ private fun AiScreen(prompt: String, onPrompt: (String) -> Unit) {
         Text("For safety, a real AI integration should use a secure backend rather than placing a secret API key inside the APK.", style = MaterialTheme.typography.bodySmall)
     }
 }
+
+@Composable
+private fun ProfileScreen(
+    completedCount: Int,
+    quizCount: Int,
+    darkMode: Boolean,
+    onThemeChange: () -> Unit,
+    onNavigate: (String) -> Unit
+) {
+    Column(
+        Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(18.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.primary
+            )
+        ) {
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .padding(24.dp),
+                horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally
+            ) {
+                Text("👨‍⚕️", style = MaterialTheme.typography.displayMedium)
+
+                Spacer(Modifier.height(10.dp))
+
+                Text(
+                    "Medical Student",
+                    color = MaterialTheme.colorScheme.onPrimary,
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold
+                )
+
+                Text(
+                    "MBBS · MedStudy V5",
+                    color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.8f)
+                )
+            }
+        }
+
+        Text(
+            "MY LEARNING STATISTICS",
+            color = MaterialTheme.colorScheme.primary,
+            fontWeight = FontWeight.Bold
+        )
+
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            StatCard(
+                "Tasks completed",
+                "$completedCount",
+                Modifier.weight(1f)
+            )
+            StatCard(
+                "Quiz attempts",
+                "$quizCount",
+                Modifier.weight(1f)
+            )
+        }
+
+        Card {
+            Column(Modifier.padding(16.dp)) {
+                Text("Appearance", fontWeight = FontWeight.Bold)
+
+                Spacer(Modifier.height(10.dp))
+
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(if (darkMode) "Dark mode" else "Light mode")
+                    Switch(
+                        checked = darkMode,
+                        onCheckedChange = { onThemeChange() }
+                    )
+                }
+            }
+        }
+
+        Text(
+            "QUICK ACCESS",
+            color = MaterialTheme.colorScheme.primary,
+            fontWeight = FontWeight.Bold
+        )
+
+        listOf(
+            "Subjects",
+            "Videos",
+            "Quiz",
+            "Tasks",
+            "AI Tutor"
+        ).forEach { item ->
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { onNavigate(item) }
+            ) {
+                Row(
+                    Modifier.padding(16.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(item, fontWeight = FontWeight.SemiBold)
+                    Text("→", color = MaterialTheme.colorScheme.primary)
+                }
+            }
+        }
+
+        Text(
+            "MedStudy V5 · MBBS Learning Platform",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
+}
