@@ -1,36 +1,27 @@
-# MedStudy Android — Version 3
+# MedStudy V5
 
-An MBBS study companion starter project for Android, built with Kotlin and Jetpack Compose.
+MedStudy is an MBBS study companion Android app built with Kotlin and Jetpack Compose.
 
-## Version 3 features
-- Six MBBS subject areas with starter revision summaries.
-- Ten sample offline MCQs with explanations.
-- Local persistence for attempted-question count and checklist state.
-- Select a PDF from the phone and reopen it with an installed PDF reader.
-- AI Tutor screen placeholder with an explicit notice that live AI is not connected.
-- GitHub Actions workflow to build a debug APK in the cloud.
+## Included in this V5 project
+- Premium green Material 3 interface and updated V5 branding
+- MBBS subject list with starter revision guidance
+- PDF selection and reopening from device storage
+- Free lecture and practical-video resource links (streaming requires internet)
+- Offline starter MCQ practice
+- Offline daily study checklist with locally saved progress
+- Study profile dashboard
+- AI Tutor screen placeholder; a secure AI backend is not configured in this project
 
-## Build an APK using only your phone
-1. Download and extract this ZIP on your phone.
-2. Create a GitHub account or sign in at https://github.com.
-3. Create a new repository named `MedStudy`.
-4. Upload the extracted project files and folders to the repository root. Make sure `.github/workflows/android.yml` is included.
-5. Open the repository's **Actions** tab. Enable Actions if prompted.
-6. Select **Build MedStudy APK**, choose **Run workflow**, and run it (or push a commit to `main`).
-7. When the workflow finishes, open the run and download the `MedStudy-debug-apk` artifact.
-8. Extract the downloaded artifact ZIP and tap `app-debug.apk` to install. Android may ask you to allow installation from that source.
+## Build APK with GitHub Actions
+1. Upload the contents of this project folder to the root of a GitHub repository.
+2. Open the repository's **Actions** tab.
+3. Run **Build MedStudy V5 APK** (or push a commit to `main`).
+4. Download the `MedStudy-V5-debug-apk` artifact from the completed workflow.
 
-## Important limitations
-- This is a source project, not an already-built APK.
-- It has not been compiled or tested on a physical device in this environment. The first cloud build may reveal dependency or configuration issues that need fixing.
-- The 10 MCQs and subject summaries are starter/demo content, not a complete MBBS syllabus or verified university question bank.
-- AI Tutor is only a user-interface placeholder. No live AI service is connected.
-- PDF access uses Android's document picker and an external PDF viewer; the app does not extract or search PDF text.
-- Progress is stored in ordinary app preferences on the device, not encrypted.
-- The GitHub Actions workflow creates a debug APK for personal testing, not a Play Store release.
+The project uses JDK 17 and Gradle 8.9 via GitHub Actions.
 
-## Technical requirements
-- Android Gradle Plugin 8.7.3
-- Gradle 8.9 or compatible Gradle 8.x
-- JDK 17
-- Android SDK 35
+## Notes
+- Notes, starter MCQs, checklist, and saved progress work offline.
+- Video links require an internet connection and open in a browser or supported app.
+- AI answers are not enabled. Do not place private API keys inside the Android app.
+- This is a starter study app, not a substitute for current medical curricula, faculty teaching, or clinical supervision.
